@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayushwf.github.io/visioninfinityarchitect/sitemap.xml
