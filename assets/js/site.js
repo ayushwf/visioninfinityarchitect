@@ -116,7 +116,7 @@
     var vh = window.innerHeight;
     pending().forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if (r.top < vh * 0.94 && r.bottom > -40) show(el);
+      if (r.top < vh * 0.94) show(el); // in view, or already scrolled past (never leave content hidden behind the reader)
     });
   }
   function startReveals() {
@@ -154,10 +154,23 @@
   var header = $('.site-header');
   var hero = $('.hero');
   var lastY = window.scrollY, ticking = false;
+  var darkZones = $$('[data-theme="dark"]');
+  // header colour follows the section underneath it (black sections → white header)
+  function headerTheme() {
+    if (!header) return;
+    var mid = header.offsetHeight / 2, dark = false;
+    for (var i = 0; i < darkZones.length; i++) {
+      var r = darkZones[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid && r.width > window.innerWidth * 0.6) { dark = true; break; }
+    }
+    header.classList.toggle('is-dark', dark);
+    header.classList.toggle('is-light', !dark);
+  }
   function onScroll() {
     var y = window.scrollY;
     var threshold = hero ? Math.max(40, hero.offsetHeight - (header ? header.offsetHeight : 70) - 10) : 8;
     if (header) {
+      headerTheme();
       header.classList.toggle('is-solid', y > threshold);
       var down = y > lastY + 4, up = y < lastY - 4;
       if (!html.classList.contains('menu-open')) {
@@ -171,6 +184,12 @@
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; raf(onScroll); } }, { passive: true });
   if (header) header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
+  headerTheme();
+  raf(function () { raf(headerTheme); });
+  [250, 800, 2000].forEach(function (t) { setTimeout(headerTheme, t); });
+  window.addEventListener('resize', headerTheme);
+  window.addEventListener('load', headerTheme);
+  window.addEventListener('pageshow', headerTheme);
 
   /* ------------------------------------------------------------------
      Mobile menu — close always visible (toggle sits above the panel)
@@ -269,6 +288,7 @@
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
       var t = e.target.closest ? e.target.closest('[data-cursor], a, button, summary, label, select, input, textarea') : null;
       var txt = t && t.getAttribute('data-cursor');
+      cur.classList.toggle('on-dark', !!(e.target.closest && e.target.closest('[data-theme="dark"], .menu, .lb, .hero')));
       if (txt) { label.textContent = txt; cur.classList.add('is-label'); cur.classList.remove('is-link'); }
       else { cur.classList.remove('is-label'); cur.classList.toggle('is-link', !!t && !/INPUT|TEXTAREA|SELECT/.test(t.nodeName)); }
     }, { passive: true });
@@ -435,6 +455,26 @@
   }
   updateWa(window.scrollY);
 
+  /* ------------------------------------------------------------------
+     Page transitions: native cross-document View Transitions where supported
+     (CSS @view-transition); otherwise a short fade-out before navigating.
+  ------------------------------------------------------------------ */
+  if (html.classList.contains('no-vt') && !reduce) {
+    doc.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-yt')) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|https?:\/\/wa\.me)/.test(href)) return;
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+      e.preventDefault();
+      html.classList.add('is-leaving');
+      setTimeout(function () { location.href = a.href; }, 240);
+    });
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) html.classList.remove('is-leaving'); });
+  }
+
   /* back to top */
   $$('[data-top]').forEach(function (b) { b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); var s = $('#main'); if (s) s.focus({ preventScroll: true }); }); });
 
@@ -455,28 +495,40 @@
   if (works) {
     var items = $$('.w-item', works), fbtns = $$('.filters button'), vbtns = $$('.view-toggle button');
     var countEl = $('[data-count]');
+    var filterRun = 0;
     var applyFilter = function (cat, instant) {
       fbtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === cat ? 'true' : 'false'); });
-      var shown = 0;
-      items.forEach(function (it) {
-        var match = cat === 'all' || it.dataset.cat === cat;
-        if (match) shown++;
-        if (instant || reduce) { it.classList.toggle('is-gone', !match); it.classList.remove('is-out'); return; }
-        if (!match) { it.classList.add('is-out'); setTimeout(function () { if (it.classList.contains('is-out')) it.classList.add('is-gone'); }, 380); }
-      });
-      if (!instant && !reduce) {
+      var shown = 0, run = ++filterRun;
+      var match = function (it) { return cat === 'all' || it.dataset.cat === cat; };
+      items.forEach(function (it) { if (match(it)) shown++; });
+      if (instant || reduce) {
+        items.forEach(function (it) { it.classList.toggle('is-gone', !match(it)); it.classList.remove('is-out'); it.style.transform = ''; });
+      } else {
+        // 1) leaving items fade out
+        items.forEach(function (it) { if (!match(it) && !it.classList.contains('is-gone')) it.classList.add('is-out'); });
         setTimeout(function () {
+          if (run !== filterRun) return;
+          // 2) FLIP: record positions of staying items, apply the new layout, animate from old to new
+          var first = new Map();
+          items.forEach(function (it) { if (match(it) && !it.classList.contains('is-gone')) first.set(it, it.getBoundingClientRect()); });
+          items.forEach(function (it) { var m = match(it); it.classList.toggle('is-gone', !m); if (!m) it.classList.remove('is-out'); });
           var k = 0;
           items.forEach(function (it) {
-            var match = cat === 'all' || it.dataset.cat === cat;
-            if (!match) return;
-            var wasGone = it.classList.contains('is-gone') || it.classList.contains('is-out');
-            it.classList.remove('is-gone');
-            if (wasGone) { it.classList.add('is-out'); void it.offsetWidth; }
-            (function (el, d) { setTimeout(function () { el.classList.remove('is-out'); }, d); })(it, Math.min(k++, 8) * 55);
+            if (!match(it)) return;
             $$('.rv, .rv-img', it).forEach(function (r) { r.classList.add('in'); });
+            var a = first.get(it);
+            if (a) {
+              var b = it.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+              if (dx || dy) {
+                it.style.transition = 'none'; it.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+                void it.offsetWidth; it.style.transition = ''; it.style.transform = '';
+              }
+            } else {
+              it.classList.add('is-out'); void it.offsetWidth;
+              (function (el, d) { setTimeout(function () { el.classList.remove('is-out'); }, d); })(it, Math.min(k++, 8) * 60);
+            }
           });
-        }, 390);
+        }, 300);
       }
       if (countEl) countEl.textContent = ('0' + shown).slice(-2);
       if (history.replaceState) history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
@@ -501,8 +553,8 @@
         row.addEventListener('mouseenter', function () { if (!works.classList.contains('is-list') || !row.dataset.preview) return; pimg.src = row.dataset.preview; pv.classList.add('is-on'); on = true; });
         row.addEventListener('mouseleave', function () { pv.classList.remove('is-on'); on = false; });
       });
-      doc.addEventListener('pointermove', function (e) { tx = e.clientX + 170; ty = e.clientY; }, { passive: true });
-      (function loop() { px += (tx - px) * 0.16; py += (ty - py) * 0.16; if (on || pv.classList.contains('is-on')) pv.style.transform = 'translate(' + (px - 150) + 'px,' + (py - 112) + 'px)'; raf(loop); })();
+      doc.addEventListener('pointermove', function (e) { tx = Math.min(e.clientX + 40, window.innerWidth - 360); ty = e.clientY; }, { passive: true });
+      (function loop() { px += (tx - px) * 0.14; py += (ty - py) * 0.14; if (on || pv.classList.contains('is-on')) pv.style.transform = 'translate(' + px.toFixed(1) + 'px,' + (py - 128).toFixed(1) + 'px)'; raf(loop); })();
     }
   }
 
