@@ -11,7 +11,7 @@ After any change, double-click **`build.bat`** to rebuild the pages.
 
 | Folder / file | What it is | Upload to GitHub? |
 |---|---|---|
-| `index.html`, `work.html`, `studio.html`, `contact.html`, `404.html` | Finished pages (generated) | Yes |
+| `index.html`, `work.html`, `studio.html`, `contact.html`, `videos.html`, `404.html` | Finished pages (generated) | Yes |
 | `projects/<slug>/index.html` | One finished page per project (generated) | Yes |
 | `images/` | Optimised web photos (generated) | Yes |
 | `assets/` | Design: CSS, JavaScript, icons | Yes |
@@ -21,7 +21,7 @@ After any change, double-click **`build.bat`** to rebuild the pages.
 | `build.bat` | Double-click to rebuild | Yes |
 | `_photos/` | **Your original photos** (full size) | **No** |
 | `source-from-wix/` | Photos downloaded from the old Wix site | **No** |
-| `design-brief.md`, `current-site-review.md` | Notes | No |
+| `design-brief.md`, `current-site-review.md`, `final-concept.md`, `final-critique.md` | Design notes | No |
 
 GitHub Pages does not publish folders that start with `_`, so `_data` and `_build` are safe to upload.
 
@@ -133,7 +133,7 @@ Lines starting with `_EDIT` in `site.json` are notes for you. They never appear 
    - **Custom domain:** enter the same domain as in `site.json`.
    - **DNS:** at the domain registrar, add the records GitHub shows you (a `CNAME` for `www`, and `A` records for the bare domain).
    - **HTTPS:** tick **Enforce HTTPS** once it becomes available.
-5. After later changes: run `build.bat`, then upload the changed files (usually `images/`, `projects/` and the `.html` files).
+5. After later changes: run `build.bat`. It copies the finished website into the GitHub Desktop folder set as `"publishTo"` in `site.json`. Then open GitHub Desktop, commit and push.
 
 ## Requirements
 
@@ -143,7 +143,11 @@ The site itself needs nothing on the server.
 
 ## Good to know
 
+- **Design:** "Blueprint After Dark". The site is black, with white type and one lime accent. The home page has a live 3D wireframe drawing, and project frames carry real dimension lines. Visitors who ask their device for reduced motion get a calm, static version.
 - **Press `G`** on a desktop keyboard to show the 12-column design grid.
-- **Forms:** both forms (the general enquiry and the plot brief) open **WhatsApp** with a neatly written message to +91 98187 76654. Nothing is stored on the website.
+- **Forms:** both forms open **WhatsApp** with a neatly written message to +91 98187 76654. Nothing is stored on the website.
+  - The general enquiry.
+  - The plot brief on the Contact page. It draws the plot live as visitors type the size and pick the road side, and adds the area in sq ft, m² and gaj.
+- **Coordinates:** "Ayodhya — N 26.79° E 82.20°" are the city's coordinates. Change or clear them with `"coordinates"` in `site.json`.
 - **Videos:** these load from YouTube only when someone presses play (privacy-friendly `youtube-nocookie.com`). That keeps the site fast.
 - **The interactive map:** this loads only when someone clicks "Load interactive map".
