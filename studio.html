@@ -26,13 +26,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 
-<link rel="stylesheet" href="assets/css/site.css?v=202611291234">
-<script>!function(d,w){var h=d.documentElement;h.classList.add('js','ready');if(!('onpagereveal' in w))h.classList.add('no-vt');try{if(h.hasAttribute('data-intro')&&!sessionStorage.getItem('via-intro')&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro')}catch(e){}setTimeout(function(){if(!w.VIA_OK)h.classList.remove('ready','intro')},3500)}(document,window);</script>
-<script src="assets/js/site.js?v=202611291234" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=202611291332">
+<script>!function(d,w){var h=d.documentElement;h.classList.add('js','ready');if(!('onpagereveal' in w))h.classList.add('no-vt');try{if(sessionStorage.getItem('via-curtain')){h.classList.add('arriving');sessionStorage.removeItem('via-curtain')}}catch(e){}try{if(h.hasAttribute('data-intro')&&!sessionStorage.getItem('via-intro')&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro')}catch(e){}setTimeout(function(){if(!w.VIA_OK)h.classList.remove('ready','intro')},3500)}(document,window);</script>
+<script src="assets/js/site.js?v=202611291332" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","additionalType":"https://en.wikipedia.org/wiki/Architectural_firm","name":"Vision Infinity Architect","url":"https://ayushwf.github.io/visioninfinityarchitect/","logo":"https://ayushwf.github.io/visioninfinityarchitect/assets/img/favicon.svg","telephone":["+919818776654","+919119991104"],"email":["visioninfinityarchitect@gmail.com","architectshailesh@gmail.com"],"areaServed":["Mumbai","Delhi","Chennai","Uttar Pradesh"],"knowsAbout":["Architectural design","Interior design","Building construction","Structural \u0026 MEP services","Project management, estimation \u0026 valuation","Project feasibility reports"],"sameAs":["https://www.instagram.com/vision_infinity_architect/","https://www.youtube.com/channel/UCKEBDw9vNkd_8nVLfA_zbTQ","https://www.linkedin.com/company/vision-infinity-architect","https://www.facebook.com/Vision-infinity-architect-111050190637621"],"address":{"@type":"PostalAddress","streetAddress":"H. No. 7/9/274, Naka Chungi, Patel Nagar","addressLocality":"Ayodhya","postalCode":"224001","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}</script>
 </head>
 <body class="page-studio top-dark">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="curtain" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap">
@@ -45,7 +46,7 @@
         <li><a href="work.html">Work</a></li>
         <li><a href="studio.html" aria-current="page">Studio</a></li>
         <li><a href="index.html#services">Services</a></li>
-        <li><a href="index.html#videos">Videos</a></li>
+        <li><a href="videos.html">Videos</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -61,7 +62,7 @@
       <li><a href="work.html"><span class="mono" aria-hidden="true">01</span>Work</a></li>
       <li><a href="studio.html" aria-current="page"><span class="mono" aria-hidden="true">02</span>Studio</a></li>
       <li><a href="index.html#services"><span class="mono" aria-hidden="true">03</span>Services</a></li>
-      <li><a href="index.html#videos"><span class="mono" aria-hidden="true">04</span>Videos</a></li>
+      <li><a href="videos.html"><span class="mono" aria-hidden="true">04</span>Videos</a></li>
       <li><a href="contact.html"><span class="mono" aria-hidden="true">05</span>Contact</a></li>
     </ul>
   </nav>
@@ -74,139 +75,127 @@
 
 <main id="main" tabindex="-1">
 <!-- EDIT: Studio page text lives here. The architect block, studio photos, services and locations come from _data/site.json (empty values are hidden). -->
-<section class="page-head theme-dark gridded" data-theme="dark">
+<section class="page-head theme-dark" data-theme="dark">
   <div class="wrap g12">
-    <p class="crumb mono rv"><span><b>Studio</b></span><span>Ayodhya, Uttar Pradesh</span></p>
-    <h1 class="display" data-split>A studio for <em>calm</em>, well-planned architecture.</h1>
-    <p class="intro-txt rv">Vision Infinity Architect is an architectural firm that works both online and offline — designing and executing projects, and building a platform where people can learn and discuss architecture.</p>
+    <p class="crumb mono rv"><span>Studio</span><span>Ayodhya, Uttar Pradesh</span></p>
+    <h1 class="display" data-split>A studio for calm, well-planned architecture.</h1>
+    <p class="intro-txt rv">Working online and offline — designing, building, and sharing what we learn.</p>
   </div>
 </section>
 
-<div class="wrap theme-light" style="padding-top:clamp(40px,5vw,80px)">
+<div class="wrap theme-light studio-hero">
   <figure class="rv-img" style="margin:0">
     <div class="media " style="--c:#5F6459;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC1rOptBbK8DmTa3OCOOKyTqXmlWdAzEZGSWx9apxvczwGN5FCt1wOtRw2iwXcLhi7LIDhuh56VHNfQVmaDaii6fcqQSwbIYKPl9j7UVHJZq6XLSMQJ23sq/X1oqkkh6vc//9k=);aspect-ratio:1200/676;max-width:1453px"><img src="images/studio/office-entrance-garden-1200.jpg" srcset="images/studio/office-entrance-garden-1200.jpg 1200w, images/studio/office-entrance-garden-2000.jpg 1453w" sizes="(min-width: 1200px) 1400px, 100vw" width="1200" height="676" alt="The Vision Infinity Architect studio in Ayodhya: a dark grey box with a full-height glass front, set behind a lawn, flowering shrubs and a young tree." loading="eager" decoding="async"></div>
-    <figcaption class="mono muted" style="padding-top:12px;display:flex;justify-content:space-between;gap:16px"><span>The studio, Ayodhya</span><span>Site photo</span></figcaption>
+    <figcaption class="mono"><span>The studio, Ayodhya</span><span>Site photo</span></figcaption>
   </figure>
 </div>
 
 <section class="section theme-light" aria-labelledby="ap-h">
-  <div class="wrap g12" style="row-gap:28px">
-    <p class="label mono rv" style="grid-column:1/-1"><b aria-hidden="true">§ 01</b> <span id="ap-h">Approach</span></p>
-    <p class="lead rv" style="grid-column:1/-1;max-width:22ch;margin-block:clamp(8px,2vw,24px) clamp(16px,3vw,40px)">A house should <em>breathe</em>. A market should be easy to read. A hospital should feel calm.</p>
-    <div class="body-l rv" style="grid-column:1/-1">
-      <div class="g12 ap-cols">
-        <p>Our work moves between contemporary and traditional architecture, but the priorities stay the same: natural ventilation, daylight and natural materials, planned in from the very first sketch.</p>
-        <p>We believe a better plan makes better architecture. We focus on planning proper living and circulation spaces while keeping in mind how the building will look from outside, so form develops in parallel with function. Floor plans are drawn around furniture layouts, and interiors are considered while planning, so nothing has to be reworked later.</p>
-      </div>
-    </div>
+  <div class="wrap g12 approach">
+    <p class="label mono rv"><b aria-hidden="true">01</b> <span id="ap-h">Approach</span></p>
+    <p class="lead" data-split>A house should breathe. A market should be easy to read. A hospital should feel calm.</p>
+    <p class="approach-txt rv">Natural ventilation, daylight and natural materials — planned from the first sketch, in contemporary and traditional languages. Floor plans are drawn around furniture, and interiors are considered while planning.</p>
   </div>
 </section>
 
 <section class="section section--flush theme-light" aria-labelledby="val-h">
   <div class="wrap">
-    <div class="g12 sec-head">
-      <p class="label mono rv"><b aria-hidden="true">§ 02</b> Values</p>
-      <h2 class="h2" id="val-h" data-split>Light, air, <em>material</em> — and memory.</h2>
+    <div class="g12 sec-head sec-head--row">
+      <p class="label mono rv"><b aria-hidden="true">02</b> <span id="val-h">Values</span></p>
     </div>
     <div class="g12 values rv">
       <div class="value">
-        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M20 100 H140"/><path d="M40 100 V50 H120 V100"/><path d="M40 50 L80 30 L120 50" stroke-opacity=".4"/><path d="M62 100 V66 H98 V100"/><g stroke="#D6452B"><path d="M128 14 L92 66"/><path d="M140 22 L104 74" stroke-opacity=".6"/><path d="M116 8 L80 60" stroke-opacity=".6"/></g></svg>
-        <span class="mono" aria-hidden="true">01</span><h3>Light</h3>
-        <p>Openings, double-height spaces and calm surfaces arranged so daylight reaches deep into the plan.</p>
+        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M20 100 H140"/><path d="M40 100 V50 H120 V100"/><path d="M40 50 L80 30 L120 50" stroke-opacity=".4"/><path d="M62 100 V66 H98 V100"/><g stroke-opacity=".55"><path d="M128 14 L92 66"/><path d="M140 22 L104 74"/><path d="M116 8 L80 60"/></g></svg>
+        <h3>Light</h3>
+        <p>Daylight reaching deep into the plan.</p>
       </div>
       <div class="value">
-        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M20 100 H140"/><path d="M36 100 V40 H124 V100"/><path d="M36 64 H52 M108 64 H124" stroke-width="2.2"/><g stroke="#D6452B"><path d="M6 72 C40 72 50 60 80 60 S120 72 154 70"/><path d="M146 66 L154 70 L146 74"/><path d="M10 84 C44 84 60 76 84 78 S126 86 150 84" stroke-opacity=".5"/></g></svg>
-        <span class="mono" aria-hidden="true">02</span><h3>Air</h3>
-        <p>Cross-ventilation planned first — then the openings are composed so the façade still reads calm and solid.</p>
+        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M20 100 H140"/><path d="M36 100 V40 H124 V100"/><path d="M36 64 H52 M108 64 H124" stroke-width="2.2"/><g stroke-opacity=".55"><path d="M6 72 C40 72 50 60 80 60 S120 72 154 70"/><path d="M146 66 L154 70 L146 74"/><path d="M10 84 C44 84 60 76 84 78 S126 86 150 84"/></g></svg>
+        <h3>Air</h3>
+        <p>Cross-ventilation first, a calm façade after.</p>
       </div>
       <div class="value">
-        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="24" y="20" width="112" height="80"/><g stroke-opacity=".55"><path d="M24 40 H136 M24 60 H136 M24 80 H136"/><path d="M52 20 V40 M96 20 V40 M38 40 V60 M74 40 V60 M118 40 V60 M52 60 V80 M96 60 V80 M38 80 V100 M74 80 V100 M118 80 V100"/></g><g stroke="#D6452B"><circle cx="63" cy="50" r="4"/><circle cx="96" cy="70" r="4"/><circle cx="63" cy="90" r="4"/></g></svg>
-        <span class="mono" aria-hidden="true">03</span><h3>Natural materials</h3>
-        <p>Stone, timber, brick jaali and natural textures — materials that age well and keep spaces cool and grounded.</p>
+        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="24" y="20" width="112" height="80"/><g stroke-opacity=".55"><path d="M24 40 H136 M24 60 H136 M24 80 H136"/><path d="M52 20 V40 M96 20 V40 M38 40 V60 M74 40 V60 M118 40 V60 M52 60 V80 M96 60 V80 M38 80 V100 M74 80 V100 M118 80 V100"/></g></svg>
+        <h3>Natural materials</h3>
+        <p>Stone, timber, brick jaali, natural textures.</p>
       </div>
       <div class="value">
-        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M14 100 H146"/><path d="M24 100 V44 H76 V100"/><path d="M36 100 V70 A14 14 0 0 1 64 70 V100" stroke="#D6452B"/><path d="M84 100 V28 H136 V100"/><path d="M84 52 H136 M84 76 H136" stroke-opacity=".5"/><path d="M110 28 V100" stroke-opacity=".5"/></svg>
-        <span class="mono" aria-hidden="true">04</span><h3>Contemporary meets traditional</h3>
-        <p>Clean modern forms alongside traditional elements — a carved door at the gate, cornices in a market, a Buddha in a water wall.</p>
+        <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M14 100 H146"/><path d="M24 100 V44 H76 V100"/><path d="M36 100 V70 A14 14 0 0 1 64 70 V100"/><path d="M84 100 V28 H136 V100"/><path d="M84 52 H136 M84 76 H136" stroke-opacity=".5"/><path d="M110 28 V100" stroke-opacity=".5"/></svg>
+        <h3>Contemporary &amp; traditional</h3>
+        <p>A carved door, a cornice, a modern line.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section theme-dark ruled" data-theme="dark" aria-labelledby="ph-h">
+<section class="section theme-dark" data-theme="dark" aria-labelledby="ph-h">
   <div class="wrap g12">
-    <p class="label mono rv" style="grid-column:1/-1;margin-bottom:clamp(28px,4vw,56px)"><b aria-hidden="true">§ 03</b> <span id="ph-h">Design philosophy</span></p>
+    <p class="label mono rv" style="grid-column:1/-1"><b aria-hidden="true">03</b> <span id="ph-h">Design philosophy</span></p>
     <ol class="quotes rv">
-      <li><span class="mono" aria-hidden="true">01</span><blockquote>A better plan makes better architecture.</blockquote></li>
-      <li><span class="mono" aria-hidden="true">02</span><blockquote>Form, parallel to function.</blockquote></li>
-      <li><span class="mono" aria-hidden="true">03</span><blockquote>No plan is complete without a furniture layout.</blockquote></li>
-      <li><span class="mono" aria-hidden="true">04</span><blockquote>Building design is the arrangement of forms to create private and public spaces.</blockquote></li>
+      <li><blockquote>A better plan makes better architecture.</blockquote></li>
+      <li><blockquote>Form, parallel to function.</blockquote></li>
+      <li><blockquote>No plan is complete without a furniture layout.</blockquote></li>
+      <li><blockquote>Building design is the arrangement of forms to create private and public spaces.</blockquote></li>
     </ol>
   </div>
 </section>
 
-<section class="section section--flush theme-light" aria-labelledby="of-h"><div class="wrap"><div class="g12 sec-head"><p class="label mono rv"><b aria-hidden="true">§ 04</b> The studio</p><h2 class="h2" id="of-h" data-split>A grey box in a <em>garden</em>.</h2><p class="side muted rv">Our own studio in Ayodhya — glass, dark stone, planting and light.</p></div><div class="g12 office-row"><figure class="rv-img"><div class="media r-45" style="--c:#6F7672;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYABcDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwAVQWC7w5IP1xT0BVzvWRkI/hbb+vpWRqNx5e1re4+YKQStLZ3DSBEkYuZMZYtV+00uiLdzWd4ZEdYrdEOfmbeSaKxzcva6o6QFcBeQ67h+tFLR6srXoXLPR4kkyN8zHjGOK0l0dvvBgki4I4ziiiuaPRlpKwW2ixQzNcOFllP8TNke9FFFOUncpLQ//9k=)"><img src="images/studio/office-facade-daylight-1200.jpg" srcset="images/studio/office-facade-daylight-1200.jpg 864w" sizes="(min-width: 700px) 32vw, 100vw" width="864" height="883" alt="The studio entrance in daylight: the grey canopy with the firm&#39;s name and V–∞–A monogram, a sheer-curtained glass front and a tiled forecourt." loading="lazy" decoding="async"></div><figcaption class="mono">Site photo</figcaption></figure><figure class="rv-img"><div class="media r-45" style="--c:#555541;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYABUDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDJt38278iFGEmCQQ4GcVIYEMhNwrhzyS4Ofz5rOslljvBOhwBnYxXhqvLdTvMXk5UIVwON1Z8z5vIeljInVmkLOQu7kA8cfSir66eZmaWU7S5yAO1FVcLF+1jWb5cnJBwp6Vdg05YlRWUP34HWiisga1KupTC2aNdpOQelFFFbIR//2Q==)"><img src="images/studio/office-night-from-above-1200.jpg" srcset="images/studio/office-night-from-above-1200.jpg 779w" sizes="(min-width: 700px) 32vw, 100vw" width="779" height="889" alt="The studio at night seen from above: warm light through the glass reveals a planted indoor strip and a drawing table behind the tree canopy." loading="lazy" decoding="async"></div><figcaption class="mono">Site photo</figcaption></figure><figure class="rv-img"><div class="media r-45" style="--c:#7A776F;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYABMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCzFZWi6Z5Pl/vN27zM85/wqDS7WMXIe5BKoeFBIzUMV3emX/SrQ28SqTwwIJ46028vzDGjwxGZWyThhwP51Ft0O5DfWMb3krROyoWyB1xRTPtkrfMbNlz2zmiizC6Lc6vPavdeYgiICD13dap2NmZZlhicAs4IB/XH1ooqr6Nitqh1xMiTuoAbBxkUUUVS2Ef/2Q==)"><img src="images/studio/office-interior-logo-wall-1200.jpg" srcset="images/studio/office-interior-logo-wall-1200.jpg 699w" sizes="(min-width: 700px) 32vw, 100vw" width="699" height="904" alt="Inside the studio: the V–∞–A monogram on a textured white wall, lit by two wall lights above a glass meeting table and indoor palms." loading="lazy" decoding="async"></div><figcaption class="mono">Site photo</figcaption></figure></div></div></section>
+<section class="section section--flush theme-light" aria-labelledby="of-h"><div class="wrap"><div class="g12 sec-head sec-head--row"><p class="label mono rv"><b aria-hidden="true">04</b> <span id="of-h">The studio</span></p></div><div class="g12 office-row"><figure class="rv-img"><div class="media r-45" style="--c:#6F7672;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYABcDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwAVQWC7w5IP1xT0BVzvWRkI/hbb+vpWRqNx5e1re4+YKQStLZ3DSBEkYuZMZYtV+00uiLdzWd4ZEdYrdEOfmbeSaKxzcva6o6QFcBeQ67h+tFLR6srXoXLPR4kkyN8zHjGOK0l0dvvBgki4I4ziiiuaPRlpKwW2ixQzNcOFllP8TNke9FFFOUncpLQ//9k=)"><img src="images/studio/office-facade-daylight-1200.jpg" srcset="images/studio/office-facade-daylight-1200.jpg 864w" sizes="(min-width: 700px) 32vw, 100vw" width="864" height="883" alt="The studio entrance in daylight: the grey canopy with the firm&#39;s name and V–∞–A monogram, a sheer-curtained glass front and a tiled forecourt." loading="lazy" decoding="async"></div><figcaption class="mono">Site photo</figcaption></figure><figure class="rv-img"><div class="media r-45" style="--c:#555541;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYABUDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDJt38278iFGEmCQQ4GcVIYEMhNwrhzyS4Ofz5rOslljvBOhwBnYxXhqvLdTvMXk5UIVwON1Z8z5vIeljInVmkLOQu7kA8cfSir66eZmaWU7S5yAO1FVcLF+1jWb5cnJBwp6Vdg05YlRWUP34HWiisga1KupTC2aNdpOQelFFFbIR//2Q==)"><img src="images/studio/office-night-from-above-1200.jpg" srcset="images/studio/office-night-from-above-1200.jpg 779w" sizes="(min-width: 700px) 32vw, 100vw" width="779" height="889" alt="The studio at night seen from above: warm light through the glass reveals a planted indoor strip and a drawing table behind the tree canopy." loading="lazy" decoding="async"></div><figcaption class="mono">Site photo</figcaption></figure><figure class="rv-img"><div class="media r-45" style="--c:#7A776F;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYABMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCzFZWi6Z5Pl/vN27zM85/wqDS7WMXIe5BKoeFBIzUMV3emX/SrQ28SqTwwIJ46028vzDGjwxGZWyThhwP51Ft0O5DfWMb3krROyoWyB1xRTPtkrfMbNlz2zmiizC6Lc6vPavdeYgiICD13dap2NmZZlhicAs4IB/XH1ooqr6Nitqh1xMiTuoAbBxkUUUVS2Ef/2Q==)"><img src="images/studio/office-interior-logo-wall-1200.jpg" srcset="images/studio/office-interior-logo-wall-1200.jpg 699w" sizes="(min-width: 700px) 32vw, 100vw" width="699" height="904" alt="Inside the studio: the V–∞–A monogram on a textured white wall, lit by two wall lights above a glass meeting table and indoor palms." loading="lazy" decoding="async"></div><figcaption class="mono">Site photo</figcaption></figure></div></div></section>
 
 <section class="section theme-light" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="g12 sec-head">
-      <p class="label mono rv"><b aria-hidden="true">§ 05</b> Services</p>
-      <h2 class="h2" id="svc-h" data-split>Six services, <em>one</em> team.</h2>
+    <div class="g12 sec-head sec-head--row">
+      <p class="label mono rv"><b aria-hidden="true">05</b> <span id="svc-h">Services</span></p>
     </div>
     <div class="svc rv"><details><summary><span class="mono" aria-hidden="true">01</span><h3>Architectural design</h3><span class="plus" aria-hidden="true"></span></summary><div class="svc-body"><p>Site planning, floor plans drawn around real furniture layouts, elevations and 3D views — planned for natural light and cross-ventilation from the first sketch.</p></div></details><details><summary><span class="mono" aria-hidden="true">02</span><h3>Interior design</h3><span class="plus" aria-hidden="true"></span></summary><div class="svc-body"><p>Interiors considered while the plan is being drawn, so walls, light, materials and furniture work as one — for homes, caf&#233;s, clinics and offices.</p></div></details><details><summary><span class="mono" aria-hidden="true">03</span><h3>Building construction</h3><span class="plus" aria-hidden="true"></span></summary><div class="svc-body"><p>Execution on site by our team, so the building is built the way it was designed. Or take the drawings to your own local team — your choice.</p></div></details><details><summary><span class="mono" aria-hidden="true">04</span><h3>Structural &amp; MEP services</h3><span class="plus" aria-hidden="true"></span></summary><div class="svc-body"><p>Structural design and mechanical, electrical and plumbing services, coordinated with the architecture so the drawings can be built as drawn.</p></div></details><details><summary><span class="mono" aria-hidden="true">05</span><h3>Project management, estimation &amp; valuation</h3><span class="plus" aria-hidden="true"></span></summary><div class="svc-body"><p>Estimates, valuation and coordination on site — clarity on cost and progress from drawing to handover.</p></div></details><details><summary><span class="mono" aria-hidden="true">06</span><h3>Project feasibility reports</h3><span class="plus" aria-hidden="true"></span></summary><div class="svc-body"><p>A clear early study of what a site can hold and what it will take, before you commit time and money.</p></div></details></div>
   </div>
 </section>
 
-<section class="section theme-dark ruled" data-theme="dark" aria-labelledby="loc-h">
+<section class="section theme-dark" data-theme="dark" aria-labelledby="loc-h">
   <div class="wrap g12">
-    <p class="label mono rv" style="grid-column:1/-1;margin-bottom:clamp(28px,4vw,56px)"><b aria-hidden="true">§ 06</b> <span id="loc-h">Where we work</span></p>
+    <p class="label mono rv" style="grid-column:1/-1"><b aria-hidden="true">06</b> <span id="loc-h">Where we work</span></p>
     <p class="loc-big rv"><span>Mumbai</span><span>Delhi</span><span>Chennai</span><span>Uttar Pradesh</span></p>
-    <p class="exp-intro rv" style="margin-top:clamp(28px,4vw,56px)">Many residential and commercial projects in Ayodhya and Lucknow. Earlier large-scale work was planned and executed across Delhi, Mumbai, Uttar Pradesh, Bihar, Punjab, Gujarat, Rajasthan, Chhattisgarh, Goa and West Bengal — with experience across</p>
-    <ul class="exp-list rv" style="font-size:clamp(1.6rem,3.4vw,3.25rem)"><li><span class="nw"><sup aria-hidden="true">01</sup>Cricket</span> stadiums</li><li><span class="nw"><sup aria-hidden="true">02</sup>High-rise</span> structures</li><li><span class="nw"><sup aria-hidden="true">03</sup>Township</span> redevelopment</li><li><span class="nw"><sup aria-hidden="true">04</sup>Offices</span></li><li><span class="nw"><sup aria-hidden="true">05</sup>Hotels</span></li><li><span class="nw"><sup aria-hidden="true">06</sup>Industrial</span> facilities</li><li><span class="nw"><sup aria-hidden="true">07</sup>Housing</span></li><li><span class="nw"><sup aria-hidden="true">08</sup>Banquet</span> halls</li><li><span class="nw"><sup aria-hidden="true">09</sup>Clubhouses</span></li><li><span class="nw"><sup aria-hidden="true">10</sup>Villas</span></li></ul>
+    <p class="exp-intro rv">Residential and commercial work in Ayodhya and Lucknow. Earlier large-scale work across Delhi, Mumbai, U.P., Bihar, Punjab, Gujarat, Rajasthan, Chhattisgarh, Goa and West Bengal, including</p>
+    <ul class="exp-list rv"><li><span class="nw"><sup aria-hidden="true">01</sup>Cricket</span> stadiums</li><li><span class="nw"><sup aria-hidden="true">02</sup>High-rise</span> structures</li><li><span class="nw"><sup aria-hidden="true">03</sup>Township</span> redevelopment</li><li><span class="nw"><sup aria-hidden="true">04</sup>Offices</span></li><li><span class="nw"><sup aria-hidden="true">05</sup>Hotels</span></li><li><span class="nw"><sup aria-hidden="true">06</sup>Industrial</span> facilities</li><li><span class="nw"><sup aria-hidden="true">07</sup>Housing</span></li><li><span class="nw"><sup aria-hidden="true">08</sup>Banquet</span> halls</li><li><span class="nw"><sup aria-hidden="true">09</sup>Clubhouses</span></li><li><span class="nw"><sup aria-hidden="true">10</sup>Villas</span></li></ul>
   </div>
 </section>
 
 <section class="section theme-light" aria-labelledby="pr-h">
   <div class="wrap">
-    <div class="g12 sec-head">
-      <p class="label mono rv"><b aria-hidden="true">§ 07</b> Process</p>
-      <h2 class="h2" id="pr-h" data-split>Online or <em>offline</em> — your choice.</h2>
-      <p class="side rv"><a class="btn btn--solid" href="contact.html#plot-brief" data-magnetic>Send a plot brief <span class="arrow" aria-hidden="true"></span></a></p>
+    <div class="g12 sec-head sec-head--row">
+      <p class="label mono rv"><b aria-hidden="true">07</b> <span id="pr-h">Two ways to work with us</span></p>
+      <p class="side rv"><a class="tlink" href="contact.html#plot-brief">Send a plot brief <span class="arrow" aria-hidden="true"></span></a></p>
     </div>
     <div class="g12 ways">
       <div class="way way--online rv">
-        <div class="way-head"><h3>Online</h3><span class="mono">A</span></div>
-        <p class="intro-p">Give us your plot dimensions with north and your requirements, and we put your dream into design form. Clients are involved at every stage of design, so feedback can come in at any point — and the project can be executed on site by us, or by your own local team. Be anywhere in the world.</p>
+        <div class="way-head"><h3>Online</h3></div>
+        <p class="intro-p">Send plot size, north and requirements. We design with you at every stage; build with our team or yours — from anywhere.</p>
       </div>
       <div class="way way--offline rv d1" data-theme="dark">
-        <div class="way-head"><h3>Offline</h3><span class="mono">B</span></div>
-        <p class="intro-p">Come to the studio or contact us to discuss your requirements. We take measurements, put your requirements into design and take care of submission for approval.</p>
+        <div class="way-head"><h3>Offline</h3></div>
+        <p class="intro-p">Visit or call. We measure the site, design around your brief and handle submission for approval.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section learn theme-dark ruled" data-theme="dark" aria-labelledby="ln-h">
+<section class="section learn theme-dark" data-theme="dark" aria-labelledby="ln-h">
   <div class="wrap g12">
-    <p class="label mono rv" style="grid-column:1/-1;margin-bottom:clamp(28px,4vw,56px)"><b aria-hidden="true">§ 08</b> Learn with us</p>
-    <h2 class="h2" id="ln-h" data-split>A platform to learn and <em>discuss</em> architecture.</h2>
-    <div class="txt rv">
-      <p>Architecture students can discuss their college projects with us and find useful planning data, such as building bye-laws and the National Building Code (NBC).</p>
-      <p>For clients, working online means being involved in every stage of the design — and, with today’s 3D tools, seeing how the building will look long before it is built.</p>
-    </div>
-    <div class="actions rv"><a class="btn" href="https://www.youtube.com/channel/UCKEBDw9vNkd_8nVLfA_zbTQ" target="_blank" rel="noopener" data-magnetic>Watch on YouTube <span class="arrow arrow--ne" aria-hidden="true"></span></a></div>
+    <p class="label mono rv" style="grid-column:1/-1"><b aria-hidden="true">08</b> Learn with us</p>
+    <h2 class="h2" id="ln-h" data-split>A platform to learn and discuss architecture.</h2>
+    <div class="txt rv"><p>Students discuss college projects and find planning data such as bye-laws and the NBC. Clients follow every stage of their design.</p></div>
+    <div class="actions rv"><a class="tlink" href="https://www.youtube.com/channel/UCKEBDw9vNkd_8nVLfA_zbTQ" target="_blank" rel="noopener">Watch on YouTube <span class="arrow arrow--ne" aria-hidden="true"></span></a></div>
   </div>
 </section>
 
-<section class="section theme-light" aria-labelledby="ar-h"><div class="wrap g12 arch"><p class="label mono rv" style="grid-column:1/-1"><b aria-hidden="true">§ 09</b> <span id="ar-h">People</span></p><div class="portrait rv-img"><div class="media " style="--c:#525354;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYAA0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCbXry4S/t7C3kaNHBaRwwBJ/uqT0P+NSyalNDZWsjOJXkVlLPgn5TjqOtcrfaub++jlnhXyYgVVF64PfPrTP7RlntYYJduLcEKQOTnnmgAudGktId00pSRj8qlCAfYnsarLbSoSG2Zz2cH+VFFAH//2Q==);aspect-ratio:417/742"><img src="images/studio/architect-portrait-1200.jpg" srcset="images/studio/architect-portrait-1200.jpg 417w" sizes="(min-width: 768px) 280px, 50vw" width="417" height="742" alt="Portrait of Ar. Shailesh Sharma" loading="lazy" decoding="async"></div></div><div class="info rv"><p class="mono">Architect</p><p class="name">Ar. Shailesh Sharma</p><p class="mono" style="margin-top:8px">Vision Infinity Architect · Ayodhya</p><p><a class="link-line" href="mailto:architectshailesh@gmail.com">architectshailesh@gmail.com</a></p></div></div></section>
+<section class="section theme-light" aria-labelledby="ar-h"><div class="wrap g12 arch"><p class="label mono rv" style="grid-column:1/-1"><b aria-hidden="true">09</b> <span id="ar-h">People</span></p><div class="portrait rv-img"><div class="media " style="--c:#525354;--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABIMDhAOCxIQDxAUExIVGy0dGxkZGzcoKiEtQjpFREA6Pz5IUWhYSE1iTj4/WntcYmtvdHZ0RleAiX9xiGhydHD/2wBDARMUFBsYGzUdHTVwSz9LcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHD/wAARCAAYAA0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCbXry4S/t7C3kaNHBaRwwBJ/uqT0P+NSyalNDZWsjOJXkVlLPgn5TjqOtcrfaub++jlnhXyYgVVF64PfPrTP7RlntYYJduLcEKQOTnnmgAudGktId00pSRj8qlCAfYnsarLbSoSG2Zz2cH+VFFAH//2Q==);aspect-ratio:417/742"><img src="images/studio/architect-portrait-1200.jpg" srcset="images/studio/architect-portrait-1200.jpg 417w" sizes="(min-width: 768px) 280px, 50vw" width="417" height="742" alt="Portrait of Ar. Shailesh Sharma" loading="lazy" decoding="async"></div></div><div class="info rv"><p class="mono">Architect</p><p class="name">Ar. Shailesh Sharma</p><p class="mono" style="margin-top:8px">Vision Infinity Architect · Ayodhya</p><p><a class="link-line" href="mailto:architectshailesh@gmail.com">architectshailesh@gmail.com</a></p></div></div></section>
 
-<section class="cta theme-dark ruled" data-theme="dark" aria-labelledby="cta-h">
+<section class="cta theme-dark" data-theme="dark" aria-labelledby="cta-h">
   <div class="wrap g12">
-    <p class="label mono rv" style="grid-column:1/-1;margin-bottom:clamp(32px,4vw,56px)"><b aria-hidden="true">§ ∞</b> Start a project</p>
-    <h2 class="cta-h" id="cta-h" data-split>Have a plot, a dream or a sketch? Let’s <em>design</em> it.</h2>
+    <h2 class="cta-h" id="cta-h" data-split>Have a plot? Let’s design it.</h2>
     <div class="actions rv">
-      <a class="btn btn--solid" href="https://wa.me/919818776654?text=Hello%20Vision%20Infinity%20Architect%2C%20I'd%20like%20to%20start%20a%20project." target="_blank" rel="noopener" data-magnetic>Start on WhatsApp <span class="arrow" aria-hidden="true"></span></a>
-      <a class="btn" href="mailto:visioninfinityarchitect@gmail.com?subject=New%20project%20enquiry" data-magnetic>Email us <span class="arrow" aria-hidden="true"></span></a>
+      <a class="btn btn--solid" href="contact.html#plot-brief" data-magnetic>Send a plot brief <span class="arrow" aria-hidden="true"></span></a>
+      <a class="btn" href="https://wa.me/919818776654?text=Hello%20Vision%20Infinity%20Architect%2C%20I'd%20like%20to%20start%20a%20project." target="_blank" rel="noopener" data-magnetic>WhatsApp <span class="arrow arrow--ne" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -216,8 +205,7 @@
 <footer class="footer" data-theme="dark">
   <div class="wrap">
     <div class="g12 f-cols">
-      <p class="f-lead">Architecture of calm — designed with <em>light</em>, <em>air</em> and natural materials.</p>
-      <div class="f-cta"><a class="btn" href="contact.html#plot-brief" data-magnetic>Start a project <span class="arrow" aria-hidden="true"></span></a></div>
+      <p class="f-lead">Architecture of calm.</p>
       <div class="f-col">
         <p class="mono">Call / WhatsApp</p>
         <a href="tel:+919818776654">+91 98187 76654</a><a href="tel:+919119991104">+91 91199 91104</a><a href="https://wa.me/919818776654" target="_blank" rel="noopener">WhatsApp <span class="arrow arrow--ne" aria-hidden="true" style="margin-left:8px"></span></a>
@@ -235,15 +223,15 @@
         <div><p class="mono">Pages</p>
         <a href="work.html">Work</a>
         <a href="studio.html">Studio</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#videos">Videos</a>
+        <a href="studio.html#services">Services</a>
+        <a href="videos.html">Videos</a>
         <a href="contact.html">Contact</a></div>
         <div><p class="mono">Follow</p>
         <a href="https://www.instagram.com/vision_infinity_architect/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCKEBDw9vNkd_8nVLfA_zbTQ" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/company/vision-infinity-architect" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/Vision-infinity-architect-111050190637621" target="_blank" rel="noopener">Facebook</a></div>
       </div>
     </div>
     <div class="f-mark" aria-hidden="true">
-      <svg viewBox="0 0 1000 158"><text x="500" y="128" text-anchor="middle" textLength="1000" lengthAdjust="spacing" font-size="178">Vision Infinity</text></svg>
+      <svg viewBox="0 0 1000 160"><text x="500" y="128" text-anchor="middle" textLength="996" lengthAdjust="spacing" font-size="180">Vision Infinity</text></svg>
     </div>
     <div class="f-bottom mono">
       <span>© 2026 Vision Infinity Architect</span>

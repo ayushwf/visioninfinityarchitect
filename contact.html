@@ -26,13 +26,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 
-<link rel="stylesheet" href="assets/css/site.css?v=202611291234">
-<script>!function(d,w){var h=d.documentElement;h.classList.add('js','ready');if(!('onpagereveal' in w))h.classList.add('no-vt');try{if(h.hasAttribute('data-intro')&&!sessionStorage.getItem('via-intro')&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro')}catch(e){}setTimeout(function(){if(!w.VIA_OK)h.classList.remove('ready','intro')},3500)}(document,window);</script>
-<script src="assets/js/site.js?v=202611291234" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=202611291332">
+<script>!function(d,w){var h=d.documentElement;h.classList.add('js','ready');if(!('onpagereveal' in w))h.classList.add('no-vt');try{if(sessionStorage.getItem('via-curtain')){h.classList.add('arriving');sessionStorage.removeItem('via-curtain')}}catch(e){}try{if(h.hasAttribute('data-intro')&&!sessionStorage.getItem('via-intro')&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro')}catch(e){}setTimeout(function(){if(!w.VIA_OK)h.classList.remove('ready','intro')},3500)}(document,window);</script>
+<script src="assets/js/site.js?v=202611291332" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","additionalType":"https://en.wikipedia.org/wiki/Architectural_firm","name":"Vision Infinity Architect","url":"https://ayushwf.github.io/visioninfinityarchitect/","logo":"https://ayushwf.github.io/visioninfinityarchitect/assets/img/favicon.svg","telephone":["+919818776654","+919119991104"],"email":["visioninfinityarchitect@gmail.com","architectshailesh@gmail.com"],"areaServed":["Mumbai","Delhi","Chennai","Uttar Pradesh"],"knowsAbout":["Architectural design","Interior design","Building construction","Structural \u0026 MEP services","Project management, estimation \u0026 valuation","Project feasibility reports"],"sameAs":["https://www.instagram.com/vision_infinity_architect/","https://www.youtube.com/channel/UCKEBDw9vNkd_8nVLfA_zbTQ","https://www.linkedin.com/company/vision-infinity-architect","https://www.facebook.com/Vision-infinity-architect-111050190637621"],"address":{"@type":"PostalAddress","streetAddress":"H. No. 7/9/274, Naka Chungi, Patel Nagar","addressLocality":"Ayodhya","postalCode":"224001","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}</script>
 </head>
 <body class="page-contact top-dark">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="curtain" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap">
@@ -45,7 +46,7 @@
         <li><a href="work.html">Work</a></li>
         <li><a href="studio.html">Studio</a></li>
         <li><a href="index.html#services">Services</a></li>
-        <li><a href="index.html#videos">Videos</a></li>
+        <li><a href="videos.html">Videos</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
@@ -61,7 +62,7 @@
       <li><a href="work.html"><span class="mono" aria-hidden="true">01</span>Work</a></li>
       <li><a href="studio.html"><span class="mono" aria-hidden="true">02</span>Studio</a></li>
       <li><a href="index.html#services"><span class="mono" aria-hidden="true">03</span>Services</a></li>
-      <li><a href="index.html#videos"><span class="mono" aria-hidden="true">04</span>Videos</a></li>
+      <li><a href="videos.html"><span class="mono" aria-hidden="true">04</span>Videos</a></li>
       <li><a href="contact.html" aria-current="page"><span class="mono" aria-hidden="true">05</span>Contact</a></li>
     </ul>
   </nav>
@@ -74,11 +75,11 @@
 
 <main id="main" tabindex="-1">
 <!-- EDIT: Contact page text. Phones, emails, address and socials come from _data/site.json. -->
-<section class="page-head theme-dark gridded" data-theme="dark">
+<section class="page-head theme-dark" data-theme="dark">
   <div class="wrap g12">
-    <p class="crumb mono rv"><span><b>Contact</b></span><span>Online · Offline</span></p>
-    <h1 class="display" data-split>Let’s design <em>it</em>.</h1>
-    <p class="intro-txt rv">Send your plot details from anywhere, or visit the studio. WhatsApp is the quickest way to reach us.</p>
+    <p class="crumb mono rv"><span>Contact</span><span>Online · Offline</span></p>
+    <h1 class="display" data-split>Let’s design it.</h1>
+    <p class="intro-txt rv">From anywhere, or at the studio. WhatsApp is quickest.</p>
   </div>
 </section>
 
@@ -103,7 +104,7 @@
 <section class="section section--flush theme-light" aria-label="Forms">
   <div class="wrap g12 c-forms">
     <div class="c-enq rv">
-      <p class="label mono" style="margin-bottom:28px"><b aria-hidden="true">§ 01</b> General enquiry</p>
+      <p class="label mono" style="margin-bottom:28px"><b aria-hidden="true">01</b> General enquiry</p>
       <h2>Tell us about your project.</h2>
       <p class="sub">Fill in what you know — the message opens in WhatsApp, ready to send.</p>
       <form class="form" data-enquiry-form novalidate aria-label="General enquiry — sends a WhatsApp message">
@@ -149,8 +150,8 @@
 
     </div>
     <div class="c-plot rv d1" id="plot-brief">
-      <p class="label mono" style="margin-bottom:28px"><b aria-hidden="true">§ 02</b> Plot brief</p>
-      <h2>Designing online? Start with your <em>plot</em>.</h2>
+      <p class="label mono" style="margin-bottom:28px"><b aria-hidden="true">02</b> Plot brief</p>
+      <h2>Start with your plot.</h2>
       <p class="sub">Plot size, facing and requirements are all we need to begin.</p>
       <form class="form" data-plot-form novalidate aria-label="Plot brief — sends a WhatsApp message">
   <div class="field">
@@ -253,11 +254,11 @@
   </div>
 </section>
 
-<section class="section theme-dark ruled" data-theme="dark" aria-labelledby="map-h"><div class="wrap g12 map"><div class="addr rv"><p class="label mono"><b aria-hidden="true">§ 03</b> <span id="map-h">Visit the studio</span></p><address>H. No. 7/9/274, Naka Chungi, Patel Nagar<br>Ayodhya 224001<br>Uttar Pradesh, India</address><p><a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=Vision%20Infinity%20Architect%2C%20Naka%20Chungi%2C%20Patel%20Nagar%2C%20Ayodhya%20224001" target="_blank" rel="noopener" data-magnetic>Open in Google Maps <span class="arrow arrow--ne" aria-hidden="true"></span></a></p></div><div class="frame rv"><svg class="plan" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-opacity=".12"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M50 0V250M100 0V250M150 0V250M200 0V250M250 0V250M300 0V250M350 0V250"/></g><path d="M0 172 C90 160 150 176 230 150 S340 120 400 128" stroke-opacity=".35" stroke-width="10"/><path d="M118 0 V250" stroke-opacity=".25" stroke-width="6"/><circle cx="200" cy="118" r="26" stroke="#D6452B" stroke-opacity=".7"/><circle cx="200" cy="118" r="52" stroke="#D6452B" stroke-opacity=".3" stroke-dasharray="3 4"/><path d="M200 84 V152 M166 118 H234" stroke="#D6452B"/><text x="242" y="112" fill="#F5F5F2" stroke="none" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing=".8">VIA STUDIO</text><text x="242" y="124" fill="#A3A3A3" stroke="none" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing=".6">AYODHYA 224001</text><g transform="translate(372 30)"><path d="M0 18 V-14 M-5 -6 L0 -15 L5 -6"/><text x="0" y="-20" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="8">N</text></g></svg><div class="map-load"><button type="button" class="btn btn--solid btn--sm" data-map-load="https://www.google.com/maps?q=Vision%20Infinity%20Architect%2C%20Naka%20Chungi%2C%20Patel%20Nagar%2C%20Ayodhya%20224001&amp;output=embed">Load interactive map <span class="arrow" aria-hidden="true"></span></button></div></div></div></section>
+<section class="section theme-dark ruled" data-theme="dark" aria-labelledby="map-h"><div class="wrap g12 map"><div class="addr rv"><p class="label mono"><b aria-hidden="true">03</b> <span id="map-h">Visit the studio</span></p><address>H. No. 7/9/274, Naka Chungi, Patel Nagar<br>Ayodhya 224001<br>Uttar Pradesh, India</address><p><a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=Vision%20Infinity%20Architect%2C%20Naka%20Chungi%2C%20Patel%20Nagar%2C%20Ayodhya%20224001" target="_blank" rel="noopener" data-magnetic>Open in Google Maps <span class="arrow arrow--ne" aria-hidden="true"></span></a></p></div><div class="frame rv"><svg class="plan" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-opacity=".12"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M50 0V250M100 0V250M150 0V250M200 0V250M250 0V250M300 0V250M350 0V250"/></g><path d="M0 172 C90 160 150 176 230 150 S340 120 400 128" stroke-opacity=".35" stroke-width="10"/><path d="M118 0 V250" stroke-opacity=".25" stroke-width="6"/><circle cx="200" cy="118" r="26" stroke="#D6452B" stroke-opacity=".7"/><circle cx="200" cy="118" r="52" stroke="#D6452B" stroke-opacity=".3" stroke-dasharray="3 4"/><path d="M200 84 V152 M166 118 H234" stroke="#D6452B"/><text x="242" y="112" fill="#F5F5F2" stroke="none" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing=".8">VIA STUDIO</text><text x="242" y="124" fill="#A3A3A3" stroke="none" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing=".6">AYODHYA 224001</text><g transform="translate(372 30)"><path d="M0 18 V-14 M-5 -6 L0 -15 L5 -6"/><text x="0" y="-20" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="8">N</text></g></svg><div class="map-load"><button type="button" class="btn btn--solid btn--sm" data-map-load="https://www.google.com/maps?q=Vision%20Infinity%20Architect%2C%20Naka%20Chungi%2C%20Patel%20Nagar%2C%20Ayodhya%20224001&amp;output=embed">Load interactive map <span class="arrow" aria-hidden="true"></span></button></div></div></div></section>
 
 <section class="section theme-dark" data-theme="dark" aria-label="Social" style="padding-top:0">
   <div class="wrap g12">
-    <p class="label mono rv" style="grid-column:1/-1;margin-bottom:22px"><b aria-hidden="true">§ 04</b> Follow the work</p>
+    <p class="label mono rv" style="grid-column:1/-1;margin-bottom:22px"><b aria-hidden="true">04</b> Follow the work</p>
     <div class="socials rv" style="grid-column:1/-1"><a class="tlink" href="https://www.instagram.com/vision_infinity_architect/" target="_blank" rel="noopener">Instagram <span class="arrow arrow--ne" aria-hidden="true"></span></a><a class="tlink" href="https://www.youtube.com/channel/UCKEBDw9vNkd_8nVLfA_zbTQ" target="_blank" rel="noopener">YouTube <span class="arrow arrow--ne" aria-hidden="true"></span></a><a class="tlink" href="https://www.linkedin.com/company/vision-infinity-architect" target="_blank" rel="noopener">LinkedIn <span class="arrow arrow--ne" aria-hidden="true"></span></a><a class="tlink" href="https://www.facebook.com/Vision-infinity-architect-111050190637621" target="_blank" rel="noopener">Facebook <span class="arrow arrow--ne" aria-hidden="true"></span></a></div>
   </div>
 </section>
@@ -266,8 +267,7 @@
 <footer class="footer" data-theme="dark">
   <div class="wrap">
     <div class="g12 f-cols">
-      <p class="f-lead">Architecture of calm — designed with <em>light</em>, <em>air</em> and natural materials.</p>
-      <div class="f-cta"><a class="btn" href="contact.html#plot-brief" data-magnetic>Start a project <span class="arrow" aria-hidden="true"></span></a></div>
+      <p class="f-lead">Architecture of calm.</p>
       <div class="f-col">
         <p class="mono">Call / WhatsApp</p>
         <a href="tel:+919818776654">+91 98187 76654</a><a href="tel:+919119991104">+91 91199 91104</a><a href="https://wa.me/919818776654" target="_blank" rel="noopener">WhatsApp <span class="arrow arrow--ne" aria-hidden="true" style="margin-left:8px"></span></a>
@@ -285,15 +285,15 @@
         <div><p class="mono">Pages</p>
         <a href="work.html">Work</a>
         <a href="studio.html">Studio</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#videos">Videos</a>
+        <a href="studio.html#services">Services</a>
+        <a href="videos.html">Videos</a>
         <a href="contact.html">Contact</a></div>
         <div><p class="mono">Follow</p>
         <a href="https://www.instagram.com/vision_infinity_architect/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCKEBDw9vNkd_8nVLfA_zbTQ" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/company/vision-infinity-architect" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/Vision-infinity-architect-111050190637621" target="_blank" rel="noopener">Facebook</a></div>
       </div>
     </div>
     <div class="f-mark" aria-hidden="true">
-      <svg viewBox="0 0 1000 158"><text x="500" y="128" text-anchor="middle" textLength="1000" lengthAdjust="spacing" font-size="178">Vision Infinity</text></svg>
+      <svg viewBox="0 0 1000 160"><text x="500" y="128" text-anchor="middle" textLength="996" lengthAdjust="spacing" font-size="180">Vision Infinity</text></svg>
     </div>
     <div class="f-bottom mono">
       <span>© 2026 Vision Infinity Architect</span>

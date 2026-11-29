@@ -43,8 +43,8 @@
     raf(function () { raf(function () {
       $$('.intro .draw, .intro .cline').forEach(function (el) { el.style.strokeDashoffset = ''; });
       html.classList.add('intro-go');
-      setTimeout(function () { html.classList.add('intro-out'); }, 860);
-      setTimeout(finishIntro, 1400);
+      setTimeout(function () { html.classList.add('intro-out'); }, 640);
+      setTimeout(finishIntro, 1150);
     }); });
   }
 
@@ -470,9 +470,57 @@
       if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
       e.preventDefault();
       html.classList.add('is-leaving');
-      setTimeout(function () { location.href = a.href; }, 240);
+      try { sessionStorage.setItem('via-curtain', '1'); } catch (err) {}
+      setTimeout(function () { location.href = a.href; }, 480);
     });
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) html.classList.remove('is-leaving'); });
+  }
+
+  /* ------------------------------------------------------------------
+     Smooth (lerp) wheel scrolling — desktop mouse only; native scrolling
+     everywhere else (touch, keyboard, reduced motion, open overlays).
+  ------------------------------------------------------------------ */
+  if (finePointer && !reduce && !(navigator.maxTouchPoints > 0) && !('ontouchstart' in window) && 'requestAnimationFrame' in window) {
+    var sTarget = window.scrollY, sCurrent = window.scrollY, sActive = false, sSelf = false;
+    var maxY = function () { return doc.documentElement.scrollHeight - window.innerHeight; };
+    var scrollableParent = function (el) {
+      while (el && el.nodeType === 1 && el !== body) {
+        var st = getComputedStyle(el);
+        if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1) return el;
+        el = el.parentElement;
+      }
+      return null;
+    };
+    var step = function () {
+      sCurrent += (sTarget - sCurrent) * 0.11;
+      if (Math.abs(sTarget - sCurrent) < 0.5) { sCurrent = sTarget; sActive = false; }
+      sSelf = true; window.scrollTo(0, sCurrent);
+      if (sActive) raf(step);
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || html.classList.contains('menu-open') || html.classList.contains('lb-open') || scrollableParent(e.target)) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1);
+      if (!sActive) { sCurrent = window.scrollY; sTarget = window.scrollY; }
+      sTarget = Math.max(0, Math.min(maxY(), sTarget + d));
+      if (!sActive) { sActive = true; raf(step); }
+    }, { passive: false });
+    doc.documentElement.style.scrollBehavior = 'auto'; // the lerp does the smoothing
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2) return;
+      var el = doc.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+      e.preventDefault();
+      sCurrent = window.scrollY; sTarget = Math.max(0, Math.min(maxY(), el.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0)));
+      if (!sActive) { sActive = true; raf(step); }
+      if (history.pushState) history.pushState(null, '', a.getAttribute('href'));
+    });
+    // keep in sync with keyboard, scrollbar, anchors and find-in-page
+    window.addEventListener('scroll', function () {
+      if (sSelf) { sSelf = false; return; }
+      if (!sActive) { sTarget = sCurrent = window.scrollY; }
+    }, { passive: true });
   }
 
   /* back to top */
